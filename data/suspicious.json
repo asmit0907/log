@@ -1,0 +1,22 @@
+[
+ {"id": "new_laptop", "title": "New laptop, new network", "description": "Could be a new purchase or a stolen password.", "expected": "Medium",
+  "events": [
+   {"user": "demo.meera", "days_ago": 6, "time": "09:05", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 5, "time": "09:40", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 4, "time": "10:15", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 3, "time": "09:20", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 2, "time": "10:02", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 1, "time": "09:33", "outcome": "success", "ip": "192.0.2.30", "device": "work-laptop"},
+   {"user": "demo.meera", "days_ago": 0, "time": "10:00", "outcome": "success", "ip": "198.51.100.30", "device": "new-laptop"}
+  ]},
+ {"id": "night_travel", "title": "Late-night sign-in while travelling", "description": "Known device, new network, unusual hour.", "expected": "Medium",
+  "events": [
+   {"user": "demo.kabir", "days_ago": 6, "time": "09:05", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 5, "time": "09:40", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 4, "time": "10:15", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 3, "time": "09:20", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 2, "time": "10:02", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 1, "time": "09:33", "outcome": "success", "ip": "192.0.2.40", "device": "work-laptop"},
+   {"user": "demo.kabir", "days_ago": 0, "time": "02:10", "outcome": "success", "ip": "198.51.100.40", "device": "work-laptop"}
+  ]}
+]

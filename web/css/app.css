@@ -1,0 +1,810 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LoginGuardian — App Layout & Components (supports dark + light themes)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── LOGIN PAGE ─────────────────────────────────────────────────────────── */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  /* animated grid background */
+  background-image:
+    repeating-linear-gradient(0deg,   transparent, transparent 39px, rgba(0,255,136,.06) 39px, rgba(0,255,136,.06) 40px),
+    repeating-linear-gradient(90deg,  transparent, transparent 39px, rgba(0,255,136,.06) 39px, rgba(0,255,136,.06) 40px);
+  background-size: 40px 40px;
+}
+
+.login form {
+  width: min(400px, 100%);
+  display: grid;
+  gap: 18px;
+  padding: 36px 32px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: var(--glow), inset 0 0 60px rgba(0,255,136,.03);
+  position: relative;
+  overflow: hidden;
+}
+
+/* glowing top border */
+.login form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent), transparent);
+}
+
+.login h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: .12em;
+}
+/* blinking cursor after the title */
+.login h1::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: var(--accent2);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.login .subtitle {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin: -8px 0 0;
+}
+
+/* enhanced glow focus rings on login inputs (Feature 4) */
+.login input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0,136,68,.25), 0 0 12px rgba(0,136,68,.15);
+}
+[data-theme="dark"] .login input:focus {
+  box-shadow: 0 0 0 2px rgba(0,255,136,.22), 0 0 16px rgba(0,255,136,.12);
+}
+
+.login button[type="submit"] {
+  margin-top: 4px;
+  padding: 11px;
+  font-size: 1rem;
+  letter-spacing: .1em;
+}
+
+/* ── SHELL (authenticated layout) ──────────────────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────────────────── */
+.side {
+  border-right: 1px solid var(--line);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* background set by idea-4 gradient below; keep this as fallback only */
+  background: var(--panel);
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.brand {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 4px 10px 8px;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  letter-spacing: .08em;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* terminal prompt before the brand name */
+.brand::before {
+  content: '>';
+  color: var(--accent2);
+  font-size: 1.1em;
+}
+
+.side nav {
+  display: grid;
+  gap: 3px;
+}
+.side nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: .88rem;
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.side nav a:hover {
+  color: var(--accent);
+  background: var(--raised);
+  border-color: var(--line);
+}
+.side nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.account {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+  padding: 10px 10px 4px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .82rem;
+}
+#who { color: var(--accent2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#logout { font-size: .82rem; padding: 6px 10px; color: var(--muted); }
+
+/* ── MAIN CONTENT AREA ──────────────────────────────────────────────────── */
+.content {
+  padding: 28px 28px 28px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.top, .live, .filters, .between {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.top, .between { justify-content: space-between; }
+.top { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+
+#main, #view-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+/* ── LIVE MONITOR PILL ──────────────────────────────────────────────────── */
+#live-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* pill only shows when there's text content */
+#live-state:not(:empty) {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 3px 10px 3px 8px;
+  box-shadow: var(--glow);
+}
+[data-theme="light"] #live-state:not(:empty) {
+  color: var(--accent);
+  background: var(--accent-dim);
+  box-shadow: 0 1px 6px rgba(0,136,68,.2);
+}
+/* glowing pulsing dot */
+#live-state:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: live-pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%       { opacity: .45; transform: scale(.75); }
+}
+
+.banner {
+  border: 1px solid var(--high);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  background: rgba(255,45,85,.07);
+  font-family: var(--mono);
+  font-size: .88rem;
+  color: var(--high);
+}
+.note { margin-top: 24px; font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; }
+
+/* ── OVERVIEW STATS ─────────────────────────────────────────────────────── */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin: 0;
+}
+.stats div { display: flex; align-items: baseline; gap: 10px; }
+.stats dt { color: var(--muted); order: 2; font-size: .82rem; text-transform: uppercase; letter-spacing: .07em; }
+.stats dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+
+/* ── EVENT ROWS ─────────────────────────────────────────────────────────── */
+.rows { list-style: none; margin: 0; padding: 0; }
+
+/* ── EVENT ROWS with staggered fade-up entrance ─────────────────────────── */
+.row {
+  display: grid;
+  grid-template-columns: 100px minmax(130px, 1fr) minmax(160px, 1.4fr) 44px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 8px;
+  color: var(--text);
+  transition: background var(--transition), border-left-color var(--transition), transform var(--transition);
+  background: transparent;
+  font-family: var(--sans);
+  /* fade-up stagger driven by --i set in JS on each <li> */
+  animation: row-enter 280ms both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+@keyframes row-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* telemetry slide: left accent bar highlights on hover */
+.row:hover {
+  background: var(--raised);
+  border-left-color: var(--accent);
+  transform: translateX(2px);
+}
+.row:hover .score { color: var(--accent); text-shadow: var(--glow); }
+
+/* new-arrival flash */
+.row.fresh { animation: arrive 2.8s ease-out; }
+@keyframes arrive { from { background: rgba(0,255,136,.14); border-left-color: var(--accent); } }
+
+.row small { display: block; color: var(--muted); font-family: var(--mono); font-size: .78rem; }
+.row .score { font: 700 1.1rem var(--mono); text-align: right; color: var(--muted); }
+
+/* ── SCORE METER ────────────────────────────────────────────────────────── */
+.meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  background: var(--raised);
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+.meter.big { height: 24px; border-radius: 4px; }
+
+/* Signal segment colours — neon variants */
+.seg-REPEATED_FAILURES    { fill: #ff2d55; filter: drop-shadow(0 0 3px #ff2d55); }
+.seg-SUCCESS_AFTER_FAILURES { fill: #ff6b35; filter: drop-shadow(0 0 3px #ff6b35); }
+.seg-PASSWORD_SPRAY       { fill: #bf5af2; filter: drop-shadow(0 0 3px #bf5af2); }
+.seg-NEW_DEVICE           { fill: #00e5ff; filter: drop-shadow(0 0 3px #00e5ff); }
+.seg-NEW_IP               { fill: #00ff88; filter: drop-shadow(0 0 3px #00ff88); }
+.seg-UNUSUAL_HOUR         { fill: #ffcc00; filter: drop-shadow(0 0 3px #ffcc00); }
+
+.mark {
+  stroke: rgba(255,255,255,.35);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.key { display: inline-block; width: 10px; height: 10px; margin-right: 7px; }
+
+/* ── TIMELINE CHART ─────────────────────────────────────────────────────── */
+.chart {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  padding: 8px 0 0;
+}
+.chart div { flex: 1; min-width: 0; text-align: center; font-size: .68rem; color: var(--muted); font-family: var(--mono); }
+.chart svg { width: 100%; height: 110px; display: block; }
+rect.Low    { fill: var(--low);    }
+rect.Medium { fill: var(--medium); }
+rect.High   { fill: var(--high);   }
+
+/* ── SIGNAL BARS ────────────────────────────────────────────────────────── */
+.bars { display: grid; gap: 12px; }
+.bars .between { font-size: .88rem; font-family: var(--mono); }
+.bars svg { width: 100%; height: 7px; display: block; border-radius: 2px; overflow: visible; }
+
+/* ── FILTER BAR ─────────────────────────────────────────────────────────── */
+.filters input[type="search"] {
+  flex: 1;
+  min-width: 180px;
+  background: var(--raised);
+  font-family: var(--mono);
+}
+.filters select { background: var(--raised); font-family: var(--mono); font-size: .88rem; }
+
+/* ── SCENARIO CARDS ─────────────────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+/* lift + glow on demo cards */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,136,68,.18);
+}
+[data-theme="dark"] .card:hover {
+  box-shadow: 0 6px 24px rgba(0,255,136,.14);
+}
+.card h2 { font-family: var(--mono); font-size: .92rem; letter-spacing: .04em; }
+.card button { margin-top: auto; }
+
+/* lift on stat divs inside .stats panel */
+.stats div {
+  transition: transform 140ms ease;
+  cursor: default;
+}
+.stats div:hover { transform: translateY(-2px); }
+
+/* ── TABLE ──────────────────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: .88rem; }
+th {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .78rem;
+}
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+tr:hover td { background: var(--raised); }
+.table-wrap { overflow-x: auto; }
+
+/* ── INVESTIGATION DRAWER ───────────────────────────────────────────────── */
+dialog {
+  margin: 0 0 0 auto;
+  height: 100vh;
+  max-height: 100vh;
+  width: min(540px, 100vw);
+  background: var(--panel);
+  color: var(--text);
+  border: 0;
+  border-left: 1px solid var(--accent);
+  box-shadow: -4px 0 24px rgba(0,136,68,.14);
+  padding: 24px;
+  overflow-y: auto;
+  transition: background 200ms ease;
+}
+[data-theme="dark"] dialog { box-shadow: -4px 0 24px rgba(0,255,136,.12); }
+dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(2px); }
+dialog[open] { animation: slide .18s ease-out; }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 18px;
+  margin: 14px 0;
+  font-family: var(--mono);
+  font-size: .85rem;
+}
+.facts dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.facts dd { margin: 0; overflow-wrap: anywhere; color: var(--text); }
+
+.reasons { list-style: none; padding: 0; margin: 10px 0; }
+.reasons li { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.reasons p { margin: 5px 0 0 18px; color: var(--muted); font-size: .88rem; }
+
+/* ── TOAST ──────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--raised);
+  border: 1px solid var(--accent);
+  box-shadow: var(--glow);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  z-index: 10;
+  max-width: 92vw;
+  font-family: var(--mono);
+  font-size: .88rem;
+  color: var(--accent);
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  animation: toast-in 180ms ease-out;
+}
+@keyframes toast-in { from { opacity: 0; transform: translateX(-50%) translateY(10px); } }
+.toast-icon { font-size: 1rem; flex-shrink: 0; }
+
+/* typed variants */
+.toast--ok    { border-color: var(--low);    color: var(--low);    box-shadow: 0 0 10px rgba(0,136,68,.25); }
+.toast--warn  { border-color: var(--medium); color: var(--medium); box-shadow: 0 0 10px rgba(179,119,0,.25); }
+.toast--error { border-color: var(--high);   color: var(--high);   box-shadow: 0 0 10px rgba(204,17,51,.25); }
+[data-theme="dark"] .toast--ok    { box-shadow: 0 0 12px rgba(0,255,136,.3); }
+[data-theme="dark"] .toast--warn  { box-shadow: 0 0 12px rgba(255,204,0,.2); }
+[data-theme="dark"] .toast--error { box-shadow: 0 0 12px rgba(255,45,85,.3); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+
+  .side {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+  }
+  .side nav { display: flex; flex-wrap: wrap; order: 3; width: 100%; }
+  .account { margin: 0 0 0 auto; grid-auto-flow: column; align-items: center; }
+
+  .content { padding: 14px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+
+  .row { grid-template-columns: 1fr 44px; gap: 4px 10px; }
+  .row .meter { grid-column: 1 / -1; grid-row: 3; }
+  .row .who   { grid-column: 1 / -1; grid-row: 2; }
+
+  .login form { padding: 24px 20px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ALL 15 IDEAS — appended styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Idea 1: Matrix rain canvas ─────────────────────────────────────────── */
+.matrix-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 0;
+}
+/* keep the form above the canvas */
+.login form { z-index: 1; }
+
+/* ── Idea 2: Favicon — handled in index.html ─────────────────────────────── */
+
+/* ── Idea 3: Glassmorphism panels ────────────────────────────────────────── */
+.panel {
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  background: rgba(10,10,10,.82) !important;
+}
+[data-theme="light"] .panel {
+  background: rgba(245,250,245,.88) !important;
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* ── Idea 4: Animated gradient sidebar ──────────────────────────────────── */
+/* Use ::before pseudo-element so the animation never touches position:sticky */
+.side { background: transparent !important; }
+
+.side::after {
+  content: '';
+  position: fixed;         /* fixed so it stays with the sidebar when page scrolls */
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  z-index: -1;
+  background: linear-gradient(170deg, #000d05, #001510, #000e1a, #000d05);
+  background-size: 200% 200%;
+  animation: sidebar-gradient 8s ease infinite;
+  pointer-events: none;
+}
+.sidebar-collapsed .side::after { width: 48px; }
+@keyframes sidebar-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+[data-theme="light"] .side::after {
+  background: linear-gradient(170deg, #edf7ed, #e4f0f8, #edf7ed);
+  background-size: 200% 200%;
+  animation: sidebar-gradient-light 8s ease infinite;
+}
+@keyframes sidebar-gradient-light {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Idea 5: Nav badge ───────────────────────────────────────────────────── */
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  margin-left: auto;
+  border-radius: 9px;
+  background: var(--high);
+  color: #fff;
+  font-size: .68rem;
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0 0 6px var(--high);
+  animation: badge-pop .2s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes badge-pop { from { transform: scale(0); } to { transform: scale(1); } }
+/* make the nav link a flex row so the badge aligns right */
+.side nav a { justify-content: space-between; }
+
+/* ── Idea 6: Score cell + sparkline ─────────────────────────────────────── */
+.score-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.sparkline { flex-shrink: 0; overflow: visible; }
+.spark-line { stroke-width: 1.8; }
+.sparkline.spark-low  .spark-line { stroke: var(--low);    }
+.sparkline.spark-med  .spark-line { stroke: var(--medium); }
+.sparkline.spark-high .spark-line { stroke: var(--high);   }
+
+/* ── Idea 7: Collapsible sidebar ─────────────────────────────────────────── */
+#sidebar-toggle {
+  align-self: flex-end;
+  font-size: .7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  /* sits inline at the top-right of the sidebar — no absolute positioning */
+  position: static;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  margin-left: auto;        /* push to right edge within the flex column */
+  flex-shrink: 0;
+  transition: border-color var(--transition), color var(--transition);
+}
+#sidebar-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+.sidebar-collapsed .side {
+  width: 48px;
+  overflow: hidden;
+  padding: 10px 6px;
+  gap: 8px;
+}
+.sidebar-collapsed .brand,
+.sidebar-collapsed #nav,
+.sidebar-collapsed .account,
+.sidebar-collapsed .shortcuts-hint { display: none; }
+.sidebar-collapsed .shell { grid-template-columns: 48px minmax(0,1fr); }
+
+/* ── Idea 8: Keyboard shortcut overlay ──────────────────────────────────── */
+#shortcuts-dlg {
+  margin: auto;
+  width: min(520px, 92vw);
+  height: auto;
+  max-height: 80vh;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glow), 0 0 60px rgba(0,255,136,.06);
+  padding: 22px;
+  overflow-y: auto;
+}
+[data-theme="light"] #shortcuts-dlg { box-shadow: 0 4px 24px rgba(0,136,68,.18); }
+#shortcuts-dlg::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3px); }
+.shortcuts-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.shortcuts-header h2 { margin: 0; }
+.shortcuts-header button { font-size: 1rem; padding: 2px 8px; }
+#shortcuts-dlg td { padding: 8px 10px; font-family: var(--mono); font-size: .86rem; }
+.shortcuts-key {
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 700;
+  min-width: 70px;
+}
+.shortcuts-hint { font-size: .72rem; letter-spacing: .05em; padding: 0 10px; margin: 0; }
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* ── Idea 9: High-event alert banner ─────────────────────────────────────── */
+.high-alert {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: rgba(255,45,85,.12);
+  border: 1px solid var(--high);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  color: var(--high);
+  font-family: var(--mono);
+  font-size: .88rem;
+  letter-spacing: .05em;
+  font-weight: 700;
+  margin-bottom: 14px;
+  animation: alert-slide 300ms ease-out;
+}
+@keyframes alert-slide { from { opacity: 0; transform: translateY(-8px); } }
+.high-alert--hide { animation: alert-fade 400ms ease-out forwards; }
+@keyframes alert-fade { to { opacity: 0; transform: translateY(-8px); } }
+
+/* ── Idea 10: Refresh countdown bar ─────────────────────────────────────── */
+.refresh-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9999;
+  background: transparent;
+  pointer-events: none;
+}
+.refresh-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--pct, 0%);
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 6px var(--accent);
+  transition: width 100ms linear;
+}
+
+/* ── Idea 11: Sound toggle button ────────────────────────────────────────── */
+#sound-toggle {
+  font-size: .95rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  align-self: flex-start;
+}
+#sound-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Idea 12: Boot sequence ──────────────────────────────────────────────── */
+.boot-seq {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: .95rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  white-space: pre;
+  line-height: 1.8;
+  z-index: 2;
+  pointer-events: none;
+  padding: 20px;
+  text-align: left;
+}
+.boot-fade { animation: boot-out 350ms ease-out forwards; }
+@keyframes boot-out { to { opacity: 0; transform: scale(1.04); } }
+
+/* ── Idea 13: Shake animation on failed login ────────────────────────────── */
+@keyframes shake {
+   0%,100% { transform: translateX(0); }
+  15%      { transform: translateX(-8px); }
+  30%      { transform: translateX(7px); }
+  45%      { transform: translateX(-6px); }
+  60%      { transform: translateX(5px); }
+  75%      { transform: translateX(-4px); }
+  90%      { transform: translateX(3px); }
+}
+.shake { animation: shake 420ms cubic-bezier(.36,.07,.19,.97) both; }
+
+/* ── Idea 14: Caps lock warning ──────────────────────────────────────────── */
+.caps-warn {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--medium);
+  letter-spacing: .06em;
+  animation: caps-appear 150ms ease-out;
+}
+@keyframes caps-appear { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ── Idea 15: Mobile bottom navigation bar ───────────────────────────────── */
+@media (max-width: 500px) {
+  /* hide the sidebar on tiny screens */
+  .side { display: none; }
+  .shell { grid-template-columns: 1fr; }
+  .content { padding-bottom: 72px; }
+
+  /* fixed bottom tab bar */
+  #bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--panel);
+    border-top: 1px solid var(--accent);
+    box-shadow: 0 -4px 16px rgba(0,255,136,.1);
+    z-index: 100;
+    height: 60px;
+  }
+  #bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-top: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+  }
+  #bottom-nav a[aria-current="page"] {
+    color: var(--accent);
+    border-top-color: var(--accent);
+  }
+  #bottom-nav .tab-icon { font-size: 1.1rem; }
+}
+@media (min-width: 501px) { #bottom-nav { display: none; } }

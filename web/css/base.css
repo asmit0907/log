@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LoginGuardian — Design tokens for DARK (default) and LIGHT themes.
+   The active theme is set by [data-theme="dark"] or [data-theme="light"]
+   on <html>. JavaScript in theme.js applies the attribute and persists
+   the choice in localStorage.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── DARK THEME (default) — pure black + neon green/cyan ─────────────────── */
+:root,
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg:        #000000;
+  --panel:     #0a0a0a;
+  --raised:    #111111;
+  --line:      #1f2b1f;
+
+  /* Text */
+  --text:      #d4f5d4;
+  --muted:     #5a7a5a;
+
+  /* Accents */
+  --accent:    #00ff88;
+  --accent2:   #00e5ff;
+  --accent-dim:#003322;
+  --glow:      0 0 8px rgba(0,255,136,.45), 0 0 20px rgba(0,255,136,.15);
+  --glow2:     0 0 8px rgba(0,229,255,.4),  0 0 20px rgba(0,229,255,.12);
+
+  /* Severity */
+  --low:       #00ff88;
+  --medium:    #ffcc00;
+  --high:      #ff2d55;
+
+  /* Scanline overlay — green tint */
+  --scanline:  rgba(0,255,136,.018);
+
+  /* Theme-toggle icon */
+  --toggle-icon: "☀";
+  --toggle-label: " Light mode";
+}
+
+/* ── LIGHT THEME — white + neon green/cyan (accessible tones) ───────────── */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg:        #ffffff;
+  --panel:     #f5faf5;
+  --raised:    #eaf4ea;
+  --line:      #c8e0c8;
+
+  /* Text */
+  --text:      #0d1f0d;
+  --muted:     #4a6a4a;
+
+  /* Accents — slightly darker green for contrast on white */
+  --accent:    #008844;
+  --accent2:   #006699;
+  --accent-dim:#d6f0e0;
+  --glow:      0 2px 8px rgba(0,136,68,.25);
+  --glow2:     0 2px 8px rgba(0,102,153,.2);
+
+  /* Severity — deeper tones for white backgrounds */
+  --low:       #008844;
+  --medium:    #b37700;
+  --high:      #cc1133;
+
+  /* No scanlines on light theme */
+  --scanline:  rgba(0,0,0,0);
+
+  /* Theme-toggle icon */
+  --toggle-icon: "◑";
+  --toggle-label: " Dark mode";
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 var(--sans);
+  transition: background 200ms ease, color 200ms ease;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scanline) 2px,
+    var(--scanline) 4px
+  );
+  background-attachment: fixed;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+--mono: 'Share Tech Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+--sans: 'Inter', system-ui, 'Segoe UI', sans-serif;
+
+h1 { font-family: var(--mono); font-size: 1.5rem; margin: 0; letter-spacing: .04em; color: var(--accent); text-shadow: var(--glow); }
+h2 { font-size: 1.0rem; margin: 0 0 12px; font-weight: 600; color: var(--text); letter-spacing: .02em; }
+h3 { font-size: .9rem; margin: 20px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── Form controls ──────────────────────────────────────────────────────── */
+input, select, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 13px;
+  transition: border-color var(--transition), box-shadow var(--transition), background 200ms ease, color 200ms ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0,136,68,.22);
+}
+select option { background: var(--panel); color: var(--text); }
+
+button {
+  cursor: pointer;
+  background: transparent;
+  font-family: var(--mono);
+  letter-spacing: .03em;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow);
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .06em;
+  box-shadow: var(--glow);
+}
+[data-theme="dark"] button.primary { color: #000; }
+button.primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: var(--glow);
+}
+button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+/* ── Tactile press feedback — 3% scale-down on active ───────────────────── */
+button:active:not(:disabled) { transform: scale(.97); transition: transform 60ms ease; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+label { display: grid; gap: 5px; font-size: .88rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+label input { color: var(--text); font-family: var(--mono); font-size: 1rem; text-transform: none; letter-spacing: 0; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-shadow: var(--glow2); }
+
+/* ── Utility ────────────────────────────────────────────────────────────── */
+.muted { color: var(--muted); }
+.mono  { font-family: var(--mono); font-size: .88em; }
+.error { color: var(--high); min-height: 1.5em; margin: 0; font-family: var(--mono); font-size: .88rem; }
+
+/* ── Skip link ──────────────────────────────────────────────────────────── */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 9; background: var(--panel); padding: 8px 14px; border: 1px solid var(--accent); border-radius: var(--radius); }
+
+/* ── Panel ──────────────────────────────────────────────────────────────── */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  min-width: 0;
+  position: relative;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  border-radius: var(--radius-lg) 0 0 0;
+}
+
+/* ── Severity badges ────────────────────────────────────────────────────── */
+.sev {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700; font-family: var(--mono); font-size: .82rem;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.sev::before { content: ""; width: 8px; height: 8px; background: currentColor; flex-shrink: 0; }
+.sev.Low    { color: var(--low);    } .sev.Low::before    { border-radius: 50%; box-shadow: 0 0 6px var(--low); }
+.sev.Medium { color: var(--medium); } .sev.Medium::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: 0 0 5px var(--medium); }
+.sev.High   { color: var(--high);   } .sev.High::before   { transform: rotate(45deg); box-shadow: 0 0 6px var(--high); animation: high-pulse 1.8s ease-in-out infinite; }
+@keyframes high-pulse {
+  0%, 100% { box-shadow: 0 0 4px var(--high); }
+  50%       { box-shadow: 0 0 10px var(--high), 0 0 20px rgba(255,45,85,.35); }
+}
+
+/* ── Tag ────────────────────────────────────────────────────────────────── */
+.tag {
+  font-size: .72rem; font-family: var(--mono);
+  border: 1px dashed var(--accent2); color: var(--accent2);
+  border-radius: 3px; padding: 0 5px; white-space: nowrap; letter-spacing: .05em;
+}
+
+/* ── Empty / skeleton ───────────────────────────────────────────────────── */
+.empty { text-align: center; padding: 32px 12px; color: var(--muted); font-family: var(--mono); }
+.skeleton {
+  height: 52px; border-radius: var(--radius); background: var(--raised);
+  margin-bottom: 8px; animation: pulse 1.4s ease-in-out infinite alternate; border: 1px solid var(--line);
+}
+@keyframes pulse { to { opacity: .3; border-color: var(--accent-dim); } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  /* keep transform so button press still feels tactile without animation */
+  button:active:not(:disabled) { transform: scale(.97); transition: none; }
+}
+
+/* ── CSS custom props that can't live inside :root (font stacks need var()) */
+:root, [data-theme="dark"], [data-theme="light"] {
+  --mono:      'Share Tech Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --sans:      'Inter', system-ui, 'Segoe UI', sans-serif;
+  --radius:    6px;
+  --radius-lg: 10px;
+  --transition: 120ms ease;
+}

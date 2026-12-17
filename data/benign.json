@@ -1,0 +1,23 @@
+[
+ {"id": "normal_week", "title": "A normal week", "description": "Same device, same network, office hours.", "expected": "Low",
+  "events": [
+   {"user": "demo.asha", "days_ago": 6, "time": "09:05", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 5, "time": "09:40", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 4, "time": "10:15", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 3, "time": "09:20", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 2, "time": "10:02", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 1, "time": "09:33", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"},
+   {"user": "demo.asha", "days_ago": 0, "time": "09:25", "outcome": "success", "ip": "192.0.2.10", "device": "work-laptop"}
+  ]},
+ {"id": "single_typo", "title": "One mistyped password", "description": "One failure then success is ordinary behaviour.", "expected": "Low",
+  "events": [
+   {"user": "demo.ravi", "days_ago": 6, "time": "09:05", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 5, "time": "09:40", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 4, "time": "10:15", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 3, "time": "09:20", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 2, "time": "10:02", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 1, "time": "09:33", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 0, "time": "09:30", "outcome": "failure", "ip": "192.0.2.20", "device": "work-laptop"},
+   {"user": "demo.ravi", "days_ago": 0, "time": "09:31", "outcome": "success", "ip": "192.0.2.20", "device": "work-laptop"}
+  ]}
+]

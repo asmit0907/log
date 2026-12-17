@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoginGuardian</title>
+<!-- Idea 2: custom SVG shield favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 L30 7 L30 16 C30 24 23 29 16 31 C9 29 2 24 2 16 L2 7 Z' fill='%23000' stroke='%2300ff88' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-family='monospace' fill='%2300ff88'>LG</text></svg>">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/app.css">
+<!-- Apply saved theme before first paint to avoid flash of wrong theme. -->
+<script>
+  try {
+    var t = localStorage.getItem("lg-theme");
+    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+  } catch(e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Idea 10: refresh countdown bar (outside shell so it's always at the top) -->
+<div id="refresh-bar" class="refresh-bar" aria-hidden="true"></div>
+
+<main id="login" class="login" hidden>
+  <!-- boot sequence pre tag is injected by login-fx.js here -->
+  <form id="login-form" class="panel">
+    <h1>LoginGuardian</h1>
+    <p class="subtitle">// suspicious sign-in detection</p>
+    <label>Username <input name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+    <button type="submit" class="primary">[ AUTHENTICATE ]</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</main>
+
+<div id="shell" class="shell" hidden>
+  <aside class="side">
+    <!-- sidebar-toggle injected by shell-fx.js -->
+    <span class="brand">LoginGuardian</span>
+    <nav id="nav" aria-label="Main"></nav>
+    <!-- Idea 8: ? hint -->
+    <p class="shortcuts-hint muted">Press <kbd>?</kbd> for shortcuts</p>
+    <div class="account">
+      <!-- sound-toggle injected by shell-fx.js -->
+      <span id="who"></span>
+      <button id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">☀ Light mode</button>
+      <button id="logout">[ sign out ]</button>
+    </div>
+  </aside>
+  <div class="content">
+    <!-- Idea 9: high-alert banner injected dynamically by app.js -->
+    <header class="top">
+      <h1 id="title" tabindex="-1"></h1>
+      <div class="live">
+        <span id="live-state" role="status"></span>
+        <button id="pause" aria-pressed="false">Pause updates</button>
+      </div>
+    </header>
+    <p id="banner" class="banner" role="alert" hidden></p>
+    <main id="main"></main>
+    <p class="muted note">// A flag is a reason to look closer. It is not proof of an attack.</p>
+  </div>
+</div>
+
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<!-- shortcuts dialog injected by shell-fx.js -->
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
