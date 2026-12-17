@@ -1,3 +1,4 @@
+<img width="942" height="891" alt="Screenshot 2026-12-17 211148" src="https://github.com/user-attachments/assets/035e5fe4-ecc9-438a-8a74-69c32e53b3f3" />
 # LoginGuardian
 
 **Intelligent login attack detection that explains every flag.**
@@ -120,8 +121,12 @@ Dashboard: sign in as `admin` (everything) or `alice` (own history). API referen
 
 | Dashboard | Alert explanation |
 |---|---|
-| ![Overview]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 205849.png") | ![Drawer]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 211148.png") |
-| ![Activity]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 210312.png") | ![Demo lab]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 210421.png") |
+| ![Overview]("<img width="1307" height="898" alt="Screenshot 2026-12-17 205849" src="https://github.com/user-attachments/assets/19e2eee8-447c-40ba-b53f-6edc0f8436b1" />
+") | ![Drawer]("<img width="942" height="891" alt="Screenshot 2026-12-17 211148" src="https://github.com/user-attachments/assets/cfc3a514-4044-4edf-b07a-5f307ff15356" />
+") |
+| ![Activity]("<img width="1317" height="872" alt="Screenshot 2026-12-17 210312" src="https://github.com/user-attachments/assets/12b4e149-e636-4bb1-be77-3ddd97147adc" />
+") | ![Demo lab]("<img width="968" height="903" alt="Screenshot 2026-12-17 210421" src="https://github.com/user-attachments/assets/26f8bb88-6682-447c-b9af-e6da3cef4cef" />
+") |
 
 ## Testing
 
