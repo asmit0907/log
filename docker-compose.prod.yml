@@ -1,0 +1,21 @@
+# docker-compose.prod.yml  —  VPS / self-hosted production overlay
+#
+# Usage (run from the project root on your server):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+#
+# This file overrides the base docker-compose.yml to:
+#   • keep the port bound to 127.0.0.1 (nginx on the same host handles HTTPS)
+#   • set all production-critical env vars (passwords come from .env — never commit it)
+#   • enable proxy-header trust so the app sees real client IPs from nginx
+
+services:
+  loginguardian:
+    # Port stays on loopback — nginx is the only entry point.
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LG_HOST: "0.0.0.0"
+      LG_PORT: "8000"
+      LG_COOKIE_SECURE: "true"
+      LG_BEHIND_PROXY: "true"
+      # LG_ALLOWED_HOSTS, LG_ADMIN_PASSWORD, LG_USER_PASSWORD  → set in .env

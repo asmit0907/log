@@ -1,0 +1,41 @@
+app = "loginguardian"
+primary_region = "iad"   # Washington DC — change to your nearest: lhr, cdg, sin, syd, etc.
+kill_signal = "SIGINT"
+kill_timeout = "10s"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LG_HOST       = "0.0.0.0"
+  LG_PORT       = "8080"
+  LG_DB_PATH    = "/data/loginguardian.db"
+  LG_COOKIE_SECURE = "true"
+  LG_BEHIND_PROXY  = "true"
+  LG_DEMO_ENABLED  = "true"
+  # LG_ADMIN_PASSWORD, LG_USER_PASSWORD, LG_ALLOWED_HOSTS — set via:
+  #   fly secrets set LG_ADMIN_PASSWORD=... LG_USER_PASSWORD=... LG_ALLOWED_HOSTS=loginguardian.fly.dev
+
+[http_service]
+  internal_port       = 8080
+  force_https         = true
+  auto_stop_machines  = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes           = ["app"]
+
+  [[http_service.checks]]
+    grace_period  = "10s"
+    interval      = "15s"
+    method        = "GET"
+    path          = "/healthz"
+    timeout       = "5s"
+
+[[mounts]]
+  source      = "lg_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,22 @@
+services:
+  loginguardian:
+    build: .
+    env_file: .env
+    environment:
+      LG_HOST: 0.0.0.0
+      LG_PORT: "8000"
+      LG_DB_PATH: /data/loginguardian.db
+    ports:
+      - "127.0.0.1:8000:8000" # reachable from this machine only
+    volumes:
+      - lg-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  lg-data:

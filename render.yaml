@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: loginguardian
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    startCommand: python scripts/run.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: lg-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: LG_HOST
+        value: "0.0.0.0"
+      - key: LG_DB_PATH
+        value: /data/loginguardian.db
+      - key: LG_COOKIE_SECURE
+        value: "true"
+      - key: LG_BEHIND_PROXY
+        value: "true"
+      - key: LG_DEMO_ENABLED
+        value: "true"
+      # ── Set these in the Render dashboard (Environment tab) — never commit passwords ──
+      - key: LG_ADMIN_PASSWORD
+        sync: false
+      - key: LG_USER_PASSWORD
+        sync: false
+      - key: LG_ALLOWED_HOSTS
+        sync: false   # e.g. loginguardian.onrender.com
