@@ -120,8 +120,8 @@ Dashboard: sign in as `admin` (everything) or `alice` (own history). API referen
 
 | Dashboard | Alert explanation |
 |---|---|
-| ![Overview](docs/screenshots/02-overview.png) | ![Drawer](docs/screenshots/03-alert-drawer.png) |
-| ![Activity](docs/screenshots/04-activity.png) | ![Demo lab](docs/screenshots/05-demo-lab.png) |
+| ![Overview]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 205849.png") | ![Drawer]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 211148.png") |
+| ![Activity]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 210312.png") | ![Demo lab]("C:\Users\Gautam\Pictures\Screenshots\Screenshot 2026-12-17 210421.png") |
 
 ## Testing
 
